@@ -38,6 +38,9 @@ export default function AdminGuestbookPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [replyInputs, setReplyInputs] = useState<Record<number, string>>({});
+  const [filterNoReply, setFilterNoReply] = useState(false);
+  const [filterFrom, setFilterFrom] = useState("");
+  const [filterTo, setFilterTo] = useState("");
 
   useEffect(() => {
     const unsubscribe = init();
@@ -94,19 +97,57 @@ export default function AdminGuestbookPage() {
     fetchPosts();
   };
 
+  const filteredPosts = posts.filter((post) => {
+    if (filterNoReply && post.reply) return false;
+    if (filterFrom && new Date(post.created_at) < new Date(filterFrom)) return false;
+    if (filterTo && new Date(post.created_at) > new Date(filterTo + "T23:59:59")) return false;
+    return true;
+  });
+
   return (
     <div className="h-screen flex flex-col p-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between mb-6 shrink-0">
-        <h1 className="text-2xl font-bold">방명록 관리 ({posts.length})</h1>
+      <div className="flex items-center justify-between mb-6 shrink-0 gap-4 flex-wrap">
+        <h1 className="text-2xl font-bold">방명록 관리 ({filteredPosts.length}/{posts.length})</h1>
+        <div className="flex gap-3 items-center flex-wrap">
+        <button
+          onClick={() => setFilterNoReply((v) => !v)}
+          className={`px-3 py-1.5 text-sm rounded border transition-colors cursor-pointer ${filterNoReply ? "bg-blue-600 border-blue-500 text-white" : "bg-gray-800 border-gray-600 text-gray-300 hover:border-gray-400"}`}
+        >
+          댓글 없는 글
+        </button>
+        <div className="flex items-center gap-2 text-sm text-gray-400">
+          <input
+            type="date"
+            value={filterFrom}
+            onChange={(e) => setFilterFrom(e.target.value)}
+            className="px-3 py-1.5 rounded bg-gray-800 border border-gray-600 focus:outline-none text-sm text-gray-300 cursor-pointer"
+          />
+          <span>~</span>
+          <input
+            type="date"
+            value={filterTo}
+            onChange={(e) => setFilterTo(e.target.value)}
+            className="px-3 py-1.5 rounded bg-gray-800 border border-gray-600 focus:outline-none text-sm text-gray-300 cursor-pointer"
+          />
+          {(filterFrom || filterTo) && (
+            <button
+              onClick={() => { setFilterFrom(""); setFilterTo(""); }}
+              className="text-gray-500 hover:text-gray-300 cursor-pointer"
+            >
+              초기화
+            </button>
+          )}
+        </div>
+        </div>
       </div>
 
       {loading ? (
         <p className="text-gray-400">로딩 중...</p>
-      ) : posts.length === 0 ? (
+      ) : filteredPosts.length === 0 ? (
         <p className="text-gray-400">방명록이 없습니다.</p>
       ) : (
         <div className="flex-1 overflow-y-auto flex flex-col gap-3 px-2">
-          {posts.map((post) => (
+          {filteredPosts.map((post) => (
             <div key={post.id} className={`relative border rounded-lg p-4 flex flex-col gap-2 ${post.is_read ? "bg-gray-800 border-gray-700" : "bg-gray-800 border-gray-700"}`}>
               {!post.is_read && (
                 <span

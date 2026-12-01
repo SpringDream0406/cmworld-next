@@ -39,7 +39,7 @@ export default function CmLayout({ children }: { children: React.ReactNode }) {
       <div className="w-40 shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col">
         <button
           onClick={() => router.push("/home")}
-          className="flex items-center justify-center py-5 hover:opacity-70 transition-opacity"
+          className="flex items-center justify-center py-5 hover:opacity-70 transition-opacity cursor-pointer"
         >
           <Image src={icon} alt="홈" width={32} height={32} />
         </button>
@@ -51,7 +51,7 @@ export default function CmLayout({ children }: { children: React.ReactNode }) {
               <button
                 key={item.href}
                 onClick={() => router.push(item.href)}
-                className={`relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   pathname === item.href
                     ? "bg-gray-700 text-white"
                     : "text-gray-400 hover:bg-gray-800 hover:text-white"
