@@ -24,7 +24,6 @@ export default function GuestbookPage() {
   const [selectedAvatar, setSelectedAvatar] = useState("basic.webp");
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [isSecret, setIsSecret] = useState(false);
-  const [replyInputs, setReplyInputs] = useState<Record<number, string>>({});
   const [loadingPosts, setLoadingPosts] = useState(true);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
@@ -75,19 +74,6 @@ export default function GuestbookPage() {
     if (!isAdmin && user.id !== post.user_id) return alert("본인의 글만 삭제 가능합니다.");
     if (!confirm("정말로 삭제하시겠습니까?")) return;
     await supabaseClient.from("guestbook").update({ is_deleted: true }).eq("id", post.id);
-    fetchPosts();
-  };
-
-  const handleReply = async (post: Post) => {
-    const reply = replyInputs[post.id]?.trim();
-    if (!reply) return;
-    await supabaseClient.from("guestbook").update({ reply }).eq("id", post.id);
-    setReplyInputs((prev) => { const n = { ...prev }; delete n[post.id]; return n; });
-    fetchPosts();
-  };
-
-  const handleDeleteReply = async (post: Post) => {
-    await supabaseClient.from("guestbook").update({ reply: "" }).eq("id", post.id);
     fetchPosts();
   };
 
@@ -169,48 +155,10 @@ export default function GuestbookPage() {
                 </div>
               </div>
 
-              {/* 답글 표시 + 관리자 수정/삭제 */}
+              {/* 답글 표시 */}
               {!isSecret && post.reply && (
-                <div className="flex items-center ml-4 mr-2 mb-1 text-sm text-gray-600 dark:text-gray-400 gap-2">
+                <div className="flex items-center ml-4 mr-2 mb-1 text-sm text-gray-600 dark:text-gray-400">
                   <span>ㄴ춘몽: {post.reply}</span>
-                  {isAdmin && (
-                    <>
-                      <button
-                        onClick={() => setReplyInputs((prev) => ({ ...prev, [post.id]: post.reply }))}
-                        className="text-xs text-gray-400 hover:text-blue-400"
-                      >수정</button>
-                      <button
-                        onClick={() => handleDeleteReply(post)}
-                        className="text-xs text-gray-400 hover:text-red-400"
-                      >삭제</button>
-                    </>
-                  )}
-                </div>
-              )}
-
-              {/* 관리자 답글 입력 */}
-              {isAdmin && (!post.reply || replyInputs[post.id] !== undefined) && (
-                <div className="flex gap-1 mx-2 mb-2">
-                  <input
-                    type="text"
-                    value={replyInputs[post.id] ?? ""}
-                    onChange={(e) => setReplyInputs((prev) => ({ ...prev, [post.id]: e.target.value }))}
-                    onKeyDown={(e) => e.key === "Enter" && handleReply(post)}
-                    placeholder="답글 입력..."
-                    className="flex-1 border border-gray-300 text-sm px-2 py-0.5 outline-none focus:border-gray-500"
-                  />
-                  <button
-                    onClick={() => handleReply(post)}
-                    className="text-xs px-2 py-0.5 border border-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    {post.reply ? "수정" : "답글"}
-                  </button>
-                  {post.reply && (
-                    <button
-                      onClick={() => setReplyInputs((prev) => { const n = { ...prev }; delete n[post.id]; return n; })}
-                      className="text-xs px-2 py-0.5 border border-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
-                    >취소</button>
-                  )}
                 </div>
               )}
             </div>

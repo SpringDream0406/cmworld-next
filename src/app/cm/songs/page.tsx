@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import icon from "@/app/icon.png";
 import { supabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store";
 import { playlists, TPlaylistKey } from "@/data/musicData";
@@ -308,11 +306,8 @@ export default function SongsPage() {
 
   return (
     <div className="h-screen flex flex-col p-6 max-w-5xl mx-auto">
-      <div className="relative flex items-center justify-between mb-6 shrink-0">
+      <div className="flex items-center justify-between mb-6 shrink-0">
         <h1 className="text-2xl font-bold">곡 관리 ({filteredSongs.length})</h1>
-        <button onClick={() => router.push("/home")} className="absolute left-1/2 -translate-x-1/2 bg-transparent hover:opacity-70 transition-opacity cursor-pointer">
-          <Image src={icon} alt="홈" width={32} height={32} />
-        </button>
         <div className="flex gap-2">
           <button
             onClick={handleCheck}
