@@ -123,7 +123,8 @@ export const projectData: IProjectData[] = [
       "바뀐 DB 테이블과 데이터에 맞게 ERD를 새로 작성했습니다.",
       "Validation을 사용하여 제약 조건을 설정했습니다.",
       "Swagger를 작성하여 API에 대한 설명과 테스트를 해볼 수 있도록 하였습니다.",
-      "AWS에 데모사이트를 배포하여 팜팜을 체험해 볼 수 있도록 하였습니다.",
+      "~~AWS에 데모사이트를 배포하여 팜팜을 체험해 볼 수 있도록 하였습니다.~~",
+      "고정 지출을 줄이고자, 서버와 DB를 AWS에서 개인 NAS로 옮겨 운영하고 있습니다.",
     ],
     site: {
       selectOptions: [
