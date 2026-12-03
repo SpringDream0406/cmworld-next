@@ -173,7 +173,7 @@ const MusicPlayer = ({ nasMode = false }: { nasMode?: boolean }) => {
         case "/": setIsShuffleOn(!isShuffleOn); break;
         case ";": setShowPlaylist((p) => !p); setShowPlayingList(false); break;
         case "'": setShowPlayingList((p) => !p); setShowPlaylist(false); break;
-        case "o": setRepeat((p) => !p); break;
+        case "]": setRepeat((p) => !p); break;
         case "ArrowUp":
           e.preventDefault();
           setVolume(Math.min(100, volume + 5));
