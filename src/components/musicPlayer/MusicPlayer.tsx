@@ -102,10 +102,11 @@ const MusicPlayer = ({ nasMode = false }: { nasMode?: boolean }) => {
 
   useEffect(() => {
     setShuffledPlaylist(shuffleArray(playMusics));
-    setCurrentIndex(0);
     if (isFirstLoad.current) {
       isFirstLoad.current = false;
+      return;
     }
+    setCurrentIndex(0);
   }, [playMusics]);
 
   useEffect(() => {
